@@ -3,27 +3,14 @@ from collections import Counter
 ls = input()
 counts = Counter(ls)
 
-lookup = {}
-lookup["r"] = 0
-lookup["o"] = 1
-lookup["y"] = 2
-lookup["g"] = 3
-lookup["b"] = 4
-lookup["v"] = 5
-
-lookup[0] = "r"
-lookup[1] = "o"
-lookup[2] = "y"
-lookup[3] = "g"
-lookup[4] = "b"
-lookup[5] = "v"
+COLORS = "roygbv"
 
 pos = 0
 steps = 0
 
 # part 1
 for i in ls:
-    destination = lookup[i]
+    destination = COLORS.index(i)
     steps += (destination - pos) % 6
     if pos == destination:
         steps += 6
@@ -36,12 +23,15 @@ pos = 0
 steps = 0
 for _ in range(len(ls)):
     for i in range(6):
-        j = (pos - i) % 6
-        if counts[lookup[j]] >= 1:
-            counts[lookup[j]] -= 1
-            steps += (j - pos) % 6
-            if pos == j:
+        destination = (pos - i) % 6
+        if counts[COLORS[destination]] >= 1:
+            # subtract
+            counts[COLORS[destination]] -= 1
+            # add steps
+            steps += (destination - pos) % 6
+            if pos == destination:
                 steps += 6
-            pos = j
+            # move
+            pos = destination
             break
 print(steps)
