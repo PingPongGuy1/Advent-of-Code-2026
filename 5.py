@@ -1,5 +1,3 @@
-from itertools import product
-
 def calculate(op, value, a=None, b=None):
     if op == "add":
         new_val = value * 10 + a
@@ -41,14 +39,20 @@ def convert(button, value):
         return calculate("add", value, a=int(button))
 
 buttons = input().split(" ")
-unique_nums = set()
-for i in range(3):
-    combinations = product(buttons, repeat=i+1)
-    for combination in combinations:
-        value = 0
-        for button in combination:
-            value = convert(button, value)
-        unique_nums.add(value)
-print(sum(unique_nums))
 
-#print(unique_nums)
+current_set = {0}
+next_set = set()
+total_set = {0}
+while True:
+    for value in current_set:
+        for button in buttons:
+            result = convert(button, value)
+            if result not in total_set:
+                next_set.add(result)
+            total_set.add(result)
+    current_set = next_set
+    if not next_set:
+        break
+    next_set = set()
+
+print(sum(total_set))
