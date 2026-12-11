@@ -1,10 +1,3 @@
-#| takes 2 microseconds to print.
-#- takes 3 microseconds to print.
-#F takes 5 microseconds to print.
-#7 takes 7 microseconds to print.
-#L takes 11 microseconds to print.
-#J takes 13 microseconds to print.
-
 old_board = []
 while True:
     t = input()
@@ -19,7 +12,6 @@ for row in old_board:
 board.insert(0, list("#" * len(board[0])))
 board.append(list("#" * len(board[0])))
 
-print(board)
 
 changed = True
 while changed:
@@ -77,6 +69,66 @@ while changed:
                 elif con_down and con_right:
                     board[r][c] = "F"
                     changed = True
+
+            if obs_count == 2 and con_count == 1:
+                # if two walls are blocked and there's one connector,
+                # go through the "escape route"
+                if con_up:
+                    if not obs_down:
+                        board[r][c] = "|"
+                        changed = True
+                    elif not obs_right:
+                        board[r][c] = "L"
+                        changed = True
+                    elif not obs_left:
+                        board[r][c] = "J"
+                        changed = True
+                elif con_down:
+                    if not obs_up:
+                        board[r][c] = "|"
+                        changed = True
+                    elif not obs_right:
+                        board[r][c] = "F"
+                        changed = True
+                    elif not obs_left:
+                        board[r][c] = "7"
+                        changed = True
+                elif con_left:
+                    if not obs_right:
+                        board[r][c] = "-"
+                        changed = True
+                    elif not obs_down:
+                        board[r][c] = "7"
+                        changed = True
+                    elif not obs_up:
+                        board[r][c] = "J"
+                        changed = True
+                elif con_right:
+                    if not obs_left:
+                        board[r][c] = "-"
+                        changed = True
+                    elif not obs_down:
+                        board[r][c] = "F"
+                        changed = True
+                    elif not obs_up:
+                        board[r][c] = "L"
+                        changed = True
+
+# Calculate microseconds
+COST = {
+    "|": 2,
+    "-": 3,
+    "F": 5,
+    "7": 7,
+    "L": 11,
+    "J": 13
+}
+microseconds = 0
+for r in range(1, len(board)-1):
+    for c in range(1, len(board[0])-1):
+        if board[r][c] not in {"#", "."}:
+            microseconds += (COST[board[r][c]] * (1 + (r - 1) + 1000 * (c - 1)))
+print(microseconds)
 
 for row in board:
     print(row)
