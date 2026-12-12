@@ -40,6 +40,12 @@ while changed:
                 elif obs_down and obs_right:
                     board[r][c] = "J"
                     changed = True
+                elif obs_up and obs_down:
+                    board[r][c] = "-"
+                    changed = True
+                elif obs_left and obs_right:
+                    board[r][c] = "|"
+                    changed = True
                 # never place a | or - in this case
             
             # there's only a few ways you can connect in one direction
@@ -129,6 +135,3 @@ for r in range(1, len(board)-1):
         if board[r][c] not in {"#", "."}:
             microseconds += (COST[board[r][c]] * (1 + (r - 1) + 1000 * (c - 1)))
 print(microseconds)
-
-for row in board:
-    print(row)
